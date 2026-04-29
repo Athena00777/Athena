@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIUXIN | The Fierce White Tiger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600;800&family=Noto+Sans+Thai:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Variables - ธีมสี ขาว-ทอง (Aggressive White & Gold) */
+        :root {
+            --bg-dark: #0a0a0a;
+            --surface-dark: #121212;
+            --surface-light: rgba(255, 255, 255, 0.04);
+            --border-gold: rgba(212, 175, 55, 0.4);
+            --primary-gold: #D4AF37; 
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --primary-white: #FFFFFF;
+            --text-main: #f5f5f5;
+            --text-muted: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ---------------- Navbar ---------------- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--border-gold);
+            z-index: 1000;
+        }
+        
+        .logo { font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.6rem; letter-spacing: 4px; color: var(--primary-white); text-transform: uppercase;}
+        .logo span { color: var(--primary-gold); }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2px; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary-gold); }
+
+        /* ---------------- Hero Section ---------------- */
+        .hero {
+            height: 100vh;
+            display: flex; align-items: center; padding: 0 10%;
+            position: relative;
+            background: radial-gradient(circle at 80% 50%, var(--gold-glow) 0%, transparent 60%),
+                        linear-gradient(to bottom, transparent 80%, var(--bg-dark) 100%);
+        }
+
+        .hero-content { max-width: 850px; z-index: 2; }
+        .hero-tag {
+            display: inline-block; padding: 8px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--primary-gold); color: var(--primary-gold);
+            font-size: 0.85rem; letter-spacing: 4px; margin-bottom: 25px;
+            text-transform: uppercase; font-weight: 800;
+        }
+        .hero-title { font-family: 'Cinzel', serif; font-size: 6.5rem; font-weight: 900; line-height: 1; margin-bottom: 25px; text-transform: uppercase; letter-spacing: -2px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);}
+        .hero-desc { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 45px; max-width: 650px; font-weight: 400; border-left: 3px solid var(--primary-gold); padding-left: 20px;}
+
+        .btn-gold {
+            background: var(--primary-gold); color: var(--bg-dark);
+            padding: 18px 45px; border: 2px solid var(--primary-gold);
+            text-decoration: none; font-weight: 800; transition: all 0.3s;
+            display: inline-flex; align-items: center; gap: 15px; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .btn-gold:hover { background: transparent; color: var(--primary-gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+
+        /* ---------------- Section Layouts ---------------- */
+        section { padding: 120px 10%; }
+        .section-header { margin-bottom: 70px; }
+        .section-title { font-family: 'Cinzel', serif; font-size: 3rem; font-weight: 900; display: flex; align-items: center; gap: 20px; color: var(--primary-white); text-transform: uppercase;}
+        .section-title span { color: var(--primary-gold); }
+        .section-title::after { content: ''; flex-grow: 1; height: 2px; background: linear-gradient(90deg, var(--primary-gold), transparent); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+        /* Cards */
+        .card {
+            background: var(--surface-light); border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0; padding: 50px; position: relative; transition: all 0.4s;
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.1);
+        }
+        .card:hover { border-color: var(--primary-gold); box-shadow: inset 0 0 0 2px var(--primary-gold), 0 10px 30px rgba(0,0,0,0.5); }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--primary-gold); }
+
+        /* รูปภาพ */
+        .img-container {
+            width: 100%; position: sticky; top: 120px;
+            border: 2px solid var(--primary-gold);
+            padding: 10px; background: rgba(0, 0, 0, 0.5);
+        }
+        .img-container img {
+            width: 100%; height: auto; display: block; filter: contrast(1.2); transition: 0.5s;
+        }
+        .img-container:hover img { transform: scale(1.02); }
+
+        /* ข้อมูลพื้นฐาน */
+        .info-list { list-style: none; margin-bottom: 30px; }
+        .info-list li {
+            display: flex; justify-content: space-between; padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .info-list li span:first-child { color: var(--primary-gold); font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 2px; }
+        .info-list li span:last-child { font-weight: 800; color: var(--primary-white); font-size: 1.15rem; text-transform: uppercase;}
+        .highlight-stat { color: var(--primary-gold) !important; font-size: 1.8rem !important; font-weight: 900 !important; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);}
+
+        /* Scene Styles */
+        .scene-card {
+            margin-bottom: 40px; padding: 40px; border-left: 4px solid var(--primary-gold);
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.08), transparent);
+            position: relative;
+        }
+        .scene-card::after {
+            content: '❝'; position: absolute; top: 10px; right: 20px; font-size: 4rem; color: rgba(212, 175, 55, 0.1); font-family: serif;
+        }
+        .scene-label { color: var(--primary-gold); font-family: 'Cinzel', serif; font-weight: 900; margin-bottom: 15px; display: block; font-size: 1rem; letter-spacing: 3px; }
+        .scene-text { color: var(--primary-white); font-weight: 600; font-size: 1.25rem; line-height: 1.6;}
+
+        /* ---------------- Animations ---------------- */
+        .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero-title { font-size: 4.5rem; }
+            .img-container { position: relative; top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">JIU<span>XIN</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#identity">Predator Profile</a>
+            <a href="#traits">Ferocity</a>
+            <a href="#scenes">Encounter Records</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content fade-in">
+            <div class="hero-tag"><i class="fa-solid fa-fire"></i> THREAT LEVEL: MAXIMUM</div>
+            <h1 class="hero-title">Jiu<br><span style="color: var(--primary-gold);">xin.</span></h1>
+            <p class="hero-desc">"ทองคำไม่ได้มีไว้เพื่อประดับบารมี... แต่มันคือสีของกรงเล็บที่จะฉีกกระชากผู้ที่กล้าขวางทางข้า"</p>
+            <a href="#identity" class="btn-gold">
+                Engage Target <i class="fa-solid fa-skull"></i>
+            </a>
+        </div>
+    </header>
+
+    <section id="identity">
+        <div class="section-header fade-in">
+            <h2 class="section-title"><span>01.</span> Predator Profile</h2>
+        </div>
+        <div class="grid-2 fade-in">
+            <div class="img-container">
+                <img src="https://img1.pic.in.th/images/M5e9abdf80cf8340c.png" alt="Jiuxin Portrait">
+            </div>
+            
+            <div>
+                <div class="card">
+                    <h3 style="font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 35px; color: var(--primary-white); letter-spacing: 2px; font-weight: 900;">Subject Data</h3>
+                    <ul class="info-list">
+                        <li><span>Name</span> <span>Jiuxin (จิ่วซิน)</span></li>
+                        <li><span>Age</span> <span>15</span></li>
+                        <li><span>Height</span> <span class="highlight-stat">156 cm *</span></li>
+                        <li><span>Nationality</span> <span>Japan</span></li>
+                        <li><span>Spirit Familiar</span> <span style="color: var(--primary-gold);"><i class="fa-solid fa-paw"></i> White Tiger (เสือขาว)</span></li>
+                        <li><span>Combat Style</span> <span style="color: #ff3333;">Fierce & Unforgiving</span></li>
+                    </ul>
+                    <p style="color: var(--text-muted); font-weight: 400; text-align: justify; margin-top: 30px; font-size: 1.05rem;">
+                        อย่าให้ตัวเลข 156 ซม. หลอกตาคุณ แม้จะมีรูปร่างเล็กกะทัดรัด แต่จิ่วซินกลับแผ่รังสีอำมหิตและจิตสังหารที่รุนแรงจนบดขยี้ขวัญกำลังใจศัตรู เธอไม่ใช่นักล่าที่ซ่อนตัวในเงามืด แต่เป็นเสือขาวที่พร้อมจะพุ่งทะยานเข้าขย้ำและฉีกทึ้งเป้าหมายด้วยความดุดันและเด็ดขาด
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="traits" style="background-color: var(--surface-dark);">
+        <div class="section-header fade-in">
+            <h2 class="section-title"><span>02.</span> Absolute Ferocity</h2>
+        </div>
+        <div class="grid-2 fade-in">
+            <div class="card" style="border-top: 4px solid var(--primary-gold); background: radial-gradient(circle at 100% 0%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);">
+                <i class="fa-solid fa-burst" style="font-size: 3.5rem; color: var(--primary-gold); margin-bottom: 30px;"></i>
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 20px; font-weight: 900;">The Wrath of Gold</h3>
+                <p style="color: var(--text-muted); font-weight: 400; font-size: 1.1rem;">
+                    ลืมความปรานีไปได้เลย ธีมหลักของเธอคือ <strong>"ความดุดัน"</strong> ทุกการเคลื่อนไหวเต็มไปด้วยพลังอำนาจและการโจมตีที่รุนแรง ศัตรูที่เผชิญหน้ากับเธอจะสัมผัสได้ถึงแรงกดดันมหาศาล ราวกับถูกพยัคฆ์ร้ายจ้องตะครุบเหยื่อ
+                </p>
+            </div>
+            <div>
+                <h3 style="font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 35px; color: var(--primary-white); font-weight: 900;">Threat Metrics</h3>
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; font-weight: 800; letter-spacing: 2px; color: var(--primary-gold);"><span>INTIMIDATION (ความน่าเกรงขาม)</span> <span>100%</span></div>
+                    <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1);"><div style="width: 100%; height: 100%; background: var(--primary-gold); box-shadow: 0 0 10px var(--primary-gold);"></div></div>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; font-weight: 800; letter-spacing: 2px; color: var(--primary-gold);"><span>FEROCITY (ความดุดัน)</span> <span>98%</span></div>
+                    <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1);"><div style="width: 98%; height: 100%; background: var(--primary-gold);"></div></div>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; font-weight: 800; letter-spacing: 2px; color: var(--primary-gold);"><span>COMBAT INSTINCT (สัญชาตญาณนักล่า)</span> <span>95%</span></div>
+                    <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1);"><div style="width: 95%; height: 100%; background: var(--primary-gold);"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scenes">
+        <div class="section-header fade-in">
+            <h2 class="section-title"><span>03.</span> Encounter Records</h2>
+        </div>
+        <div class="fade-in" style="max-width: 900px; margin: 0 auto;">
+            
+            <div class="scene-card">
+                <span class="scene-label">RECORD 01: THE PREDATOR'S GLARE</span>
+                <p class="scene-text">"อย่าคิดว่าฉันตัวเล็กแล้วจะกระชากคอหอยแกไม่ได้... ลองก้าวเข้ามาอีกก้าวสิ แล้วจะรู้ว่ากรงเล็บเสือขาวมันทะลวงกระดูกได้ลึกแค่ไหน!"</p>
+            </div>
+
+            <div class="scene-card">
+                <span class="scene-label">RECORD 02: ABSOLUTE DOMINANCE</span>
+                <p class="scene-text">"156 เซนติเมตรแล้วยังไง? ไม่ว่าพวกแกจะสูงตระหง่านแค่ไหน สุดท้ายก็ต้องถูกฉันบดขยี้และคุกเข่าก้มหัวอยู่แทบเท้าฉันอยู่ดี!"</p>
+            </div>
+
+            <div class="scene-card">
+                <span class="scene-label">RECORD 03: THE GOLDEN WRATH</span>
+                <p class="scene-text">"ฉันไม่สนเรื่องการเจรจาหรือเล่ห์เหลี่ยมไร้สาระ! สิ่งเดียวที่จะหยุดความโกรธเกรี้ยวของฉันได้... คือเลือดของผู้ที่กล้าท้าทายอำนาจของข้า!"</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 60px 20px; border-top: 2px solid rgba(212, 175, 55, 0.2); color: var(--text-muted); font-size: 0.85rem; letter-spacing: 3px; font-family: 'Cinzel', serif; font-weight: 700;">
+        <p>&copy; 2026 JIUXIN ARCHIVE. THE APEX PREDATOR.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = { threshold: 0.15 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
